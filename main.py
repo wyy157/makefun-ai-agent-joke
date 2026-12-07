@@ -3,6 +3,8 @@
 
 Writes the chosen one-liner to the absolute path /output/entry.txt.
 Stdlib only.
+
+Gate rule: the entry must be UTF-8 text of 1 to 280 characters, not only whitespace.
 """
 
 import os
@@ -16,6 +18,7 @@ ENTRY = (
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        # Write the entry verbatim, exactly as ENTRY defines it.
         f.write(ENTRY)
 
 
